@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: Calibri, 'Segoe UI', Arial, sans-serif; font-size: 11pt; color: #1a2535; background:#fff; }
+.page { max-width: 820px; margin: 0 auto; padding: 48px 56px; }
+
+/* ── HEADER ── */
+.doc-header { margin-bottom: 32px; }
+.doc-eyebrow { font-size: 9pt; font-weight: 700; color: #E8A020; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+.doc-title { font-size: 26pt; font-weight: 700; color: #1F3A52; line-height: 1.15; margin-bottom: 10px; }
+.doc-meta { font-size: 10pt; color: #5a6a7e; border-top: 3px solid #1F3A52; padding-top: 10px; margin-top: 10px; display: flex; justify-content: space-between; }
+
+/* ── SECTION HEADINGS ── */
+.section { margin-bottom: 36px; }
+.section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid #1F3A52; }
+.section-num { background: #1F3A52; color: #fff; font-size: 10pt; font-weight: 700; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.section-title { font-size: 14pt; font-weight: 700; color: #1F3A52; }
+.section-sub { font-size: 10pt; color: #7a8a9a; margin-left: auto; font-style: italic; }
+
+h3 { font-size: 11pt; font-weight: 700; color: #1F3A52; margin: 18px 0 8px 0; }
+h4 { font-size: 10pt; font-weight: 700; color: #2d5478; margin: 12px 0 6px 0; }
+p { line-height: 1.6; margin-bottom: 8px; font-size: 10.5pt; }
+
+/* ── TABLES ── */
+table { width: 100%; border-collapse: collapse; margin: 10px 0 16px 0; font-size: 9.5pt; }
+th { background: #1F3A52; color: #fff; font-weight: 700; padding: 8px 10px; text-align: left; font-size: 9pt; }
+td { padding: 7px 10px; border-bottom: 1px solid #dde3ea; vertical-align: top; line-height: 1.45; }
+tr:nth-child(even) td { background: #f5f7fa; }
+tr:last-child td { border-bottom: none; }
+.td-label { font-weight: 700; color: #1F3A52; white-space: nowrap; }
+
+/* ── KPI / METRIC CALLOUT BOXES ── */
+.kpi-row { display: flex; gap: 12px; margin: 12px 0; }
+.kpi-box { flex: 1; border: 1.5px solid #d0d9e4; border-radius: 6px; padding: 12px 14px; }
+.kpi-box.primary { border-color: #1F3A52; background: #f0f4f8; }
+.kpi-box .kpi-label { font-size: 8.5pt; font-weight: 700; color: #5a6a7e; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
+.kpi-box .kpi-value { font-size: 13pt; font-weight: 700; color: #1F3A52; margin-bottom: 2px; }
+.kpi-box .kpi-note { font-size: 8.5pt; color: #7a8a9a; }
+
+/* ── STAGE CARDS ── */
+.stage-card { border: 1px solid #d0d9e4; border-radius: 6px; margin-bottom: 16px; overflow: hidden; page-break-inside: avoid; }
+.stage-card-header { background: #1F3A52; color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; }
+.stage-card-header .stage-name { font-weight: 700; font-size: 11pt; }
+.stage-card-header .stage-tag { background: #E8A020; color: #fff; font-size: 8pt; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+.stage-card-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.stage-col { padding: 12px 14px; }
+.stage-col:first-child { border-right: 1px solid #e8edf2; }
+.stage-col-label { font-size: 8.5pt; font-weight: 700; color: #E8A020; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.stage-col ul { padding-left: 14px; }
+.stage-col li { font-size: 9.5pt; margin-bottom: 3px; line-height: 1.45; color: #2a3a4a; }
+.stage-metrics { background: #f8f9fb; border-top: 1px solid #e8edf2; padding: 10px 14px; display: flex; gap: 24px; }
+.stage-metric { font-size: 9pt; }
+.stage-metric .met-label { font-weight: 700; color: #1F3A52; }
+
+/* ── RFM MATRIX ── */
+.rfm-grid { display: grid; grid-template-columns: 80px repeat(4, 1fr); gap: 2px; margin: 10px 0; font-size: 8.5pt; }
+.rfm-cell { padding: 8px 6px; text-align: center; border-radius: 3px; line-height: 1.3; }
+.rfm-header { background: #1F3A52; color: #fff; font-weight: 700; }
+.rfm-row-label { background: #2d5478; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; border-radius: 3px; }
+.rfm-champion { background: #1a7a4a; color: #fff; font-weight: 700; }
+.rfm-loyal { background: #2980b9; color: #fff; }
+.rfm-atrisk { background: #e67e22; color: #fff; }
+.rfm-lost { background: #c0392b; color: #fff; }
+.rfm-new { background: #8e44ad; color: #fff; }
+.rfm-potential { background: #27ae60; color: #fff; }
+.rfm-dormant { background: #7f8c8d; color: #fff; }
+.rfm-neutral { background: #ecf0f1; color: #444; }
+
+/* ── GOVERNANCE TABLE ── */
+.gov-table th { background: #2d5478; }
+.priority-1 { background: #fef3e0 !important; }
+.priority-2 { background: #e8f4fd !important; }
+.priority-3 { background: #f0f8f0 !important; }
+
+/* ── QA CHECKLIST ── */
+.qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 10px 0; }
+.qa-phase { }
+.qa-phase-label { font-size: 9.5pt; font-weight: 700; color: #fff; background: #1F3A52; padding: 5px 10px; border-radius: 4px 4px 0 0; }
+.qa-items { border: 1px solid #d0d9e4; border-top: none; border-radius: 0 0 4px 4px; padding: 8px 10px; }
+.qa-item { display: flex; gap: 8px; margin-bottom: 4px; font-size: 9pt; line-height: 1.4; }
+.cb { width: 12px; height: 12px; border: 1.5px solid #1F3A52; border-radius: 2px; flex-shrink: 0; margin-top: 1px; }
+.qa-critical { color: #c0392b; font-weight: 600; }
+
+/* ── BRAZE ARCHITECTURE ── */
+.arch-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+.arch-card { border: 1px solid #d0d9e4; border-radius: 6px; overflow: hidden; }
+.arch-card-header { background: #2d5478; color: #fff; padding: 7px 12px; font-weight: 700; font-size: 9.5pt; }
+.arch-card-body { padding: 10px 12px; font-size: 9pt; }
+.arch-card-body ul { padding-left: 14px; }
+.arch-card-body li { margin-bottom: 3px; line-height: 1.4; }
+.arch-use { font-size: 8.5pt; font-style: italic; color: #5a6a7e; margin-top: 6px; }
+
+/* ── AI WORKFLOW ── */
+.workflow-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+.workflow-col { border: 1px solid #d0d9e4; border-radius: 6px; overflow: hidden; }
+.workflow-col-header { padding: 7px 12px; font-weight: 700; font-size: 9.5pt; color: #fff; }
+.wh-human { background: #1F3A52; }
+.wh-ai { background: #7f8c8d; }
+.workflow-col-body { padding: 10px 12px; font-size: 9pt; }
+.workflow-col-body ul { padding-left: 14px; }
+.workflow-col-body li { margin-bottom: 3px; line-height: 1.4; }
+
+/* ── CALLOUT BOXES ── */
+.callout { border-left: 4px solid #1F3A52; background: #f0f4f8; padding: 12px 14px; margin: 12px 0; font-size: 9.5pt; line-height: 1.6; }
+.callout.amber { border-color: #E8A020; background: #fff8ed; }
+.callout.green { border-color: #1a7a4a; background: #f0f8f4; }
+.callout strong { color: #1F3A52; }
+
+/* ── INLINE TAGS ── */
+.tag { display: inline-block; font-size: 8pt; font-weight: 700; padding: 1px 7px; border-radius: 10px; margin: 1px 2px; }
+.tag-email { background: #e8f0f8; color: #1F3A52; border: 1px solid #b0c8e0; }
+.tag-push  { background: #e8f8ee; color: #1a7a4a; border: 1px solid #a0d4b0; }
+.tag-inapp { background: #fff3e0; color: #a05c00; border: 1px solid #f5c06a; }
+
+/* ── FOOTER ── */
+.footer { margin-top: 40px; padding-top: 12px; border-top: 2px solid #1F3A52; display: flex; justify-content: space-between; font-size: 9pt; color: #7a8a9a; }
+.footer strong { color: #1F3A52; }
+
+/* ── PAGE BREAK ── */
+.page-break { page-break-before: always; }
+.no-break { page-break-inside: avoid; }
+
+/* ── CODE BLOCK ── */
+.code { font-family: 'Courier New', monospace; font-size: 8.5pt; background: #1a2535; color: #e8e8e8; padding: 12px 14px; border-radius: 4px; white-space: pre; overflow-x: auto; margin: 8px 0; line-height: 1.6; }
+.code .comment { color: #7a9ab2; }
+.code .token { color: #E8A020; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ══ HEADER ══════════════════════════════════════════════════════════════ -->
+<div class="doc-header">
+  <div class="doc-eyebrow">Portfolio · Campaign &amp; Marketing Operations</div>
+  <div class="doc-title">D2C Lifecycle Campaign<br>Execution Framework</div>
+  <div class="doc-meta">
+    <span><strong>Donald Moorhead</strong> · donsam22@gmail.com</span>
+    <span>Built on 10+ years Oracle &amp; Epsilon · Adapted for D2C consumer app context · v2.0</span>
+  </div>
+</div>
+
+<div class="callout">
+This framework treats the D2C lifecycle as a <strong>connected program</strong>, not a collection of individual campaigns. It covers audience segmentation using RFM modeling, cross-channel orchestration rules, incrementality measurement, Braze architecture guidance, and an AI-assisted build workflow — alongside the stage-by-stage playbook and QA protocol. The goal is a lifecycle program that gets measurably smarter over time.
+</div>
+
+
+<!-- ══ SECTION 1: PROGRAM ARCHITECTURE ══════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">Program Architecture</div>
+    <div class="section-sub">The lifecycle as a system</div>
+  </div>
+
+  <p>Every user moves through a predictable arc. The program's job is to detect where each user is, apply the right treatment, and measure whether that treatment drives the intended behavior. The seven stages below map the full user journey — each has distinct audience criteria, channel treatment, and promotion/demotion rules.</p>
+
+  <table>
+    <thead>
+      <tr><th>Stage</th><th>Entry Signal</th><th>Exit / Promote When</th><th>Channels</th><th>Primary KPI</th><th>Guardrail</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="td-label">0 · Pre-Activation</td><td>Install, no redemption</td><td>First redemption within 7d</td><td><span class="tag tag-email">Email</span><span class="tag tag-push">Push</span><span class="tag tag-inapp">In-App</span></td><td>First Redemption Rate</td><td>Push opt-out rate &lt;3%</td></tr>
+      <tr><td class="td-label">1 · Early Engagement</td><td>1 redemption</td><td>3 redemptions within 30d</td><td><span class="tag tag-push">Push</span><span class="tag tag-inapp">In-App</span></td><td>Redemptions / User</td><td>In-app dismiss rate &lt;40%</td></tr>
+      <tr><td class="td-label">2 · Habitual</td><td>3+ redemptions, active &lt;30d</td><td>No redemption for 30d → At-Risk</td><td><span class="tag tag-inapp">In-App</span><span class="tag tag-push">Push</span><span class="tag tag-email">Email</span></td><td>30-Day Active Rate</td><td>Unsubscribe rate &lt;0.3%</td></tr>
+      <tr><td class="td-label">3 · At-Risk</td><td>No redemption 30–60d, was Habitual</td><td>Any redemption → return to Habitual</td><td><span class="tag tag-email">Email</span><span class="tag tag-push">Push</span></td><td>Reactivation Rate</td><td>Spam complaint rate &lt;0.08%</td></tr>
+      <tr><td class="td-label">4 · Lapsed</td><td>No redemption 60–90d</td><td>Redemption → Early Engagement; 90d → Sunset</td><td><span class="tag tag-email">Email</span></td><td>Win-back Conversion</td><td>Unsubscribe rate &lt;1%</td></tr>
+      <tr><td class="td-label">5 · Sunset Candidate</td><td>No redemption 90+d</td><td>Final send; move to suppression</td><td><span class="tag tag-email">Email</span> (1 send only)</td><td>Final conversion</td><td>Spam &lt;0.05% (critical)</td></tr>
+      <tr><td class="td-label">6 · Suppressed</td><td>Sunset + no response, or unsubscribed</td><td>Reacquired through paid channel only</td><td>None</td><td>—</td><td>Zero sends — enforced</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout amber">
+    <strong>Demotion logic matters as much as promotion logic.</strong> A Habitual user who goes 30 days without a redemption should immediately enter the At-Risk stage — not stay in the Habitual cadence burning send volume on a disengaging user. Demotion rules must be defined and enforced in Braze Canvas exit criteria, not left to chance.
+  </div>
+</div>
+
+
+<!-- ══ SECTION 2: RFM SEGMENTATION MODEL ════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-title">Audience Segmentation — RFM Model</div>
+    <div class="section-sub">Recency · Frequency · Value</div>
+  </div>
+
+  <p>Time-based stages tell you <em>where</em> a user is. RFM scoring tells you <em>who</em> they are and how hard to fight to keep them. Layering RFM onto the stage map unlocks differentiated treatment: a Habitual user with high frequency and high redemption value gets a different retention investment than a low-value Habitual user on their fourth week.</p>
+
+  <h3>RFM Tier Definitions</h3>
+  <table>
+    <thead><tr><th>Dimension</th><th>Tier 1 (High)</th><th>Tier 2 (Mid)</th><th>Tier 3 (Low)</th><th>Signal Used</th></tr></thead>
+    <tbody>
+      <tr><td class="td-label">Recency (R)</td><td>Active: redemption &lt;14d</td><td>Recent: 15–45d</td><td>Lapsing: 46d+</td><td>Days since last redemption</td></tr>
+      <tr><td class="td-label">Frequency (F)</td><td>Loyal: 10+ lifetime redeems</td><td>Engaged: 4–9</td><td>New/Low: 1–3</td><td>Lifetime redemption count</td></tr>
+      <tr><td class="td-label">Value (V)</td><td>High: top-quartile earner</td><td>Mid: 2nd–3rd quartile</td><td>Low: bottom quartile</td><td>Total cash back earned (LTV proxy)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Segment → Treatment Matrix</h3>
+  <table>
+    <thead><tr><th>Segment</th><th>RFM Profile</th><th>Stage</th><th>Treatment Priority</th><th>Message Posture</th></tr></thead>
+    <tbody>
+      <tr><td class="td-label">Champions</td><td>High R, High F, High V</td><td>Habitual</td><td>🟢 Protect</td><td>Loyalty signals, exclusive offers, new categories</td></tr>
+      <tr><td class="td-label">Loyal — At Risk</td><td>High F + High V, Low R</td><td>At-Risk</td><td>🔴 Critical</td><td>Aggressive win-back, personalized to history, incentive</td></tr>
+      <tr><td class="td-label">High-Value New</td><td>High V, Low F, High R</td><td>Early Engagement</td><td>🟠 Accelerate</td><td>Fast-track to habit — tighter cadence, premium offers</td></tr>
+      <tr><td class="td-label">Promising</td><td>Mid F, High R, Mid V</td><td>Early Engagement</td><td>🟡 Develop</td><td>Standard engagement cadence</td></tr>
+      <tr><td class="td-label">Needs Attention</td><td>Mid F + V, declining R</td><td>At-Risk</td><td>🟠 Re-engage</td><td>Personalized nudge, category affinity offer</td></tr>
+      <tr><td class="td-label">Hibernating</td><td>Low R, Low F, Low V</td><td>Lapsed</td><td>🔵 Low-cost attempt</td><td>Single high-value offer; sunset if no response</td></tr>
+      <tr><td class="td-label">Lost</td><td>Low R, Low F, any V, 90+d</td><td>Sunset Candidate</td><td>⚫ Exit gracefully</td><td>One final send; move to suppression regardless of outcome</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Suppression Tiers</h3>
+  <p>Suppression is not just an unsubscribe list. It is a multi-tier system that protects deliverability, prevents user fatigue, and ensures legal compliance.</p>
+  <table>
+    <thead><tr><th>Tier</th><th>Criteria</th><th>Action</th><th>Reversible?</th></tr></thead>
+    <tbody>
+      <tr><td class="td-label">Global Hard Stop</td><td>Unsubscribed (email), opted out (push), GDPR/CCPA delete request</td><td>Remove from all sends immediately — enforced at platform level</td><td>No</td></tr>
+      <tr><td class="td-label">Stage Suppression</td><td>User promoted/demoted to new stage</td><td>Exit prior stage canvas; enroll in new stage</td><td>Automatic</td></tr>
+      <tr><td class="td-label">Conversion Suppression</td><td>Converted during campaign window</td><td>Suppress remaining messages in that campaign series</td><td>Yes — re-enters next stage</td></tr>
+      <tr><td class="td-label">Fatigue Suppression</td><td>Exceeded global send cap (see Section 3)</td><td>Skip next eligible send; resume next window</td><td>Yes — automatic reset</td></tr>
+      <tr><td class="td-label">Control Group</td><td>Randomly assigned holdout (10–20%)</td><td>No sends for duration of test; used for incrementality measurement</td><td>Yes — rotate quarterly</td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ══ SECTION 3: CROSS-CHANNEL GOVERNANCE ══════════════════════════════════ -->
+<div class="section page-break">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-title">Cross-Channel Governance</div>
+    <div class="section-sub">Frequency · Priority · Fatigue</div>
+  </div>
+
+  <p>Without governance rules, individual campaigns optimize for their own metrics at the expense of the overall user relationship. A user eligible for a re-engagement email, a weekly digest, and a new-offer push on the same day will receive all three if no rules exist — and opt out of everything by Tuesday.</p>
+
+  <h3>Global Send Frequency Caps</h3>
+  <table class="gov-table">
+    <thead><tr><th>Channel</th><th>Daily Max</th><th>Weekly Max</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td class="td-label">Email</td><td>1</td><td>3</td><td>Transactional (receipts, confirmations) exempt from cap</td></tr>
+      <tr><td class="td-label">Push Notification</td><td>2</td><td>5</td><td>Quiet hours enforced: no sends 10pm–8am local time</td></tr>
+      <tr><td class="td-label">In-App Message</td><td>1 impression</td><td>2 impressions</td><td>Impression cap set in Braze; does not count against push/email cap</td></tr>
+      <tr><td class="td-label">Combined (all channels)</td><td>3</td><td>7</td><td>Global cap — Braze Frequency Capping applied at workspace level</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Campaign Priority Ranking</h3>
+  <p>When a user qualifies for multiple campaigns simultaneously, Braze sends in priority order. Define this explicitly — do not let it default.</p>
+  <table class="gov-table">
+    <thead><tr><th>Priority</th><th>Campaign Type</th><th>Rationale</th></tr></thead>
+    <tbody>
+      <tr class="priority-1"><td class="td-label">P1 — Critical</td><td>Transactional, legal/compliance, account security</td><td>Must send regardless of caps</td></tr>
+      <tr class="priority-1"><td class="td-label">P2 — Conversion</td><td>Active abandonment recovery, expiring offer, last-chance win-back</td><td>Time-sensitive; high revenue impact</td></tr>
+      <tr class="priority-2"><td class="td-label">P3 — Lifecycle</td><td>Stage-based sequences (Activation, Re-engagement)</td><td>Core program; must fire on schedule</td></tr>
+      <tr class="priority-2"><td class="td-label">P4 — Engagement</td><td>Weekly digest, personalized offer recommendations</td><td>Recurring; can yield to higher-priority same day</td></tr>
+      <tr class="priority-3"><td class="td-label">P5 — Promotional</td><td>Seasonal, partner offers, new feature announcements</td><td>Lowest priority; first to be suppressed if cap reached</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Channel Preference Logic</h3>
+  <table class="gov-table">
+    <thead><tr><th>Condition</th><th>Preferred Channel</th><th>Fallback</th></tr></thead>
+    <tbody>
+      <tr><td>User opted into push, email confirmed</td><td>Push (higher open rate, lower fatigue)</td><td>Email if push fails delivery</td></tr>
+      <tr><td>Push opt-out only, email confirmed</td><td>Email</td><td>In-App only (no outbound)</td></tr>
+      <tr><td>Email unconfirmed / bounced, push active</td><td>Push + In-App</td><td>In-App only</td></tr>
+      <tr><td>All channels opted out</td><td>None — Global Hard Stop suppression</td><td>—</td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ══ SECTION 4: STAGE-BY-STAGE PLAYBOOK ═══════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div class="section-title">Stage-by-Stage Playbook</div>
+    <div class="section-sub">Entry · Cadence · A/B · Escalation</div>
+  </div>
+
+  <!-- Stage 0 -->
+  <div class="stage-card no-break">
+    <div class="stage-card-header">
+      <span class="stage-name">Stage 0 · Pre-Activation &nbsp;·&nbsp; Days 0–7 Post-Install</span>
+      <span class="stage-tag">RFM: New</span>
+    </div>
+    <div class="stage-card-body">
+      <div class="stage-col">
+        <div class="stage-col-label">Entry / Exit Criteria</div>
+        <ul>
+          <li><strong>Enter:</strong> Install completed, zero redemptions</li>
+          <li><strong>Exit (promote):</strong> First redemption → Stage 1</li>
+          <li><strong>Exit (suppress):</strong> Day 7 no conversion → reduce cadence, flag for RFM review</li>
+          <li><strong>Suppress within stage:</strong> Converts at any point — kill remaining sends</li>
+        </ul>
+        <div class="stage-col-label" style="margin-top:10px;">Message Cadence</div>
+        <ul>
+          <li>Day 0 · <span class="tag tag-email">Email</span> Welcome + brand value prop</li>
+          <li>Day 1 · <span class="tag tag-push">Push</span> Category-affinity featured offer</li>
+          <li>Day 3 · <span class="tag tag-email">Email</span> Redemption how-to + low-barrier incentive</li>
+          <li>Day 5 · <span class="tag tag-inapp">In-App</span> Overlay on app open (1 impression cap)</li>
+          <li>Day 7 · <span class="tag tag-push">Push</span> Urgency — offer expiry</li>
+        </ul>
+      </div>
+      <div class="stage-col">
+        <div class="stage-col-label">A/B Test Hypothesis</div>
+        <ul>
+          <li><strong>Test:</strong> Incentive in Day 3 email (control: tutorial only vs. variant: tutorial + $1 bonus)</li>
+          <li><strong>Hypothesis:</strong> Tangible incentive increases D7 first redemption rate by ≥5pp</li>
+          <li><strong>Split:</strong> 50/50; winner declared at statistical significance (p&lt;0.05)</li>
+        </ul>
+        <div class="stage-col-label" style="margin-top:10px;">Escalation Path</div>
+        <ul>
+          <li>If D7 first redemption rate &lt;15%: expand incentive test to all messages</li>
+          <li>If push opt-out rate &gt;3%: reduce push to Day 1 only; shift to email + in-app</li>
+          <li>If Day 3 email open rate &lt;20%: test subject line — personalization vs. urgency frame</li>
+        </ul>
+      </div>
+    </div>
+    <div class="stage-metrics">
+      <span class="stage-metric"><span class="met-label">Primary KPI:</span> First Redemption Rate (D7)</span>
+      <span class="stage-metric"><span class="met-label">Target:</span> ≥25%</span>
+      <span class="stage-metric"><span class="met-label">Guardrail:</span> Push opt-out &lt;3%</span>
+      <span class="stage-metric"><span class="met-label">Review cadence:</span> Weekly</span>
+    </div>
+  </div>
+
+  <!-- Stage 1 -->
+  <div class="stage-card no-break">
+    <div class="stage-card-header">
+      <span class="stage-name">Stage 1 · Early Engagement &nbsp;·&nbsp; Days 8–45 Post-Activation</span>
+      <span class="stage-tag">RFM: New → Promising</span>
+    </div>
+    <div class="stage-card-body">
+      <div class="stage-col">
+        <div class="stage-col-label">Entry / Exit Criteria</div>
+        <ul>
+          <li><strong>Enter:</strong> First redemption complete</li>
+          <li><strong>Exit (promote):</strong> 3 redemptions → Stage 2 Habitual</li>
+          <li><strong>Exit (demote):</strong> No redemption for 30d → Stage 3 At-Risk</li>
+          <li><strong>High-Value variant:</strong> Top-quartile redemption value → accelerated cadence</li>
+        </ul>
+        <div class="stage-col-label" style="margin-top:10px;">Message Cadence</div>
+        <ul>
+          <li>Weekly · <span class="tag tag-push">Push</span> Personalized offers (category affinity)</li>
+          <li>Weekly · <span class="tag tag-email">Email</span> Earnings summary + offer discovery</li>
+          <li>App open · <span class="tag tag-inapp">In-App</span> Personalized offer card (freq cap 1×/day)</li>
+        </ul>
+      </div>
+      <div class="stage-col">
+        <div class="stage-col-label">A/B Test Hypothesis</div>
+        <ul>
+          <li><strong>Test:</strong> Push timing — morning (8am) vs. lunchtime (12pm) vs. evening (6pm)</li>
+          <li><strong>Hypothesis:</strong> Evening sends drive higher same-day redemption rates (higher purchase intent)</li>
+          <li><strong>Measure:</strong> Redemption rate within 24hr of send</li>
+        </ul>
+        <div class="stage-col-label" style="margin-top:10px;">Escalation Path</div>
+        <ul>
+          <li>If 30-day promotion rate to Habitual &lt;40%: introduce a mid-week in-app touchpoint</li>
+          <li>If email open rate trending down 2+ consecutive weeks: test subject line strategy</li>
+          <li>High-Value RFM users stalling: add a personal recommendation email from "the Ibotta team"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="stage-metrics">
+      <span class="stage-metric"><span class="met-label">Primary KPI:</span> 2nd + 3rd Redemption Rate</span>
+      <span class="stage-metric"><span class="met-label">Target:</span> 40%+ promote to Habitual within 45d</span>
+      <span class="stage-metric"><span class="met-label">Guardrail:</span> In-app dismiss rate &lt;40%</span>
+    </div>
+  </div>
+
+  <!-- Stage 2 -->
+  <div class="stage-card no-break">
+    <div class="stage-card-header">
+      <span class="stage-name">Stage 2 · Habitual &nbsp;·&nbsp; 3+ Redemptions, Active &lt;30d</span>
+      <span class="stage-tag">RFM: Loyal / Champion</span>
+    </div>
+    <div class="stage-card-body">
+      <div class="stage-col">
+        <div class="stage-col-label">Entry / Exit Criteria</div>
+        <ul>
+          <li><strong>Enter:</strong> 3rd redemption recorded</li>
+          <li><strong>Exit (demote):</strong> No redemption for 30d → Stage 3 At-Risk. Immediate — do not wait for next send window.</li>
+          <li><strong>Champion overlay:</strong> Top-quartile F + V → add loyalty signal messaging</li>
+        </ul>
+        <div class="stage-col-label" style="margin-top:10px;">Message Cadence</div>
+        <ul>
+          <li>Weekly · <span class="tag tag-inapp">In-App</span> New offers in top categories (personalized)</li>
+          <li>Weekly · <span class="tag tag-push">Push</span> Streak / loyalty reinforcement</li>
+          <li>Monthly · <span class="tag tag-email">Email</span> Earnings milestone + exclusive offers</li>
+        </ul>
+      </div>
+      <div class="stage-col">
+        <div class="stage-col-label">A/B Test Hypothesis</div>
+        <ul>
+          <li><strong>Test:</strong> Loyalty framing — "You've earned $X this month" vs. "X shoppers near you saved this week"</li>
+          <li><strong>Hypothesis:</strong> Social proof drives higher weekly active rate vs. personal earnings frame</li>
+        </ul>
+        <div class="stage-col-label" style="margin-top:10px;">Escalation Path</div>
+        <ul>
+          <li>If 30-day active rate &lt;60%: early-warning alert — pull users into At-Risk stage 5d early</li>
+          <li>If Champions demoting to At-Risk at elevated rate: investigate offer supply issue or category gap</li>
+        </ul>
+      </div>
+    </div>
+    <div class="stage-metrics">
+      <span class="stage-metric"><span class="met-label">Primary KPI:</span> 30-Day Active Rate</span>
+      <span class="stage-metric"><span class="met-label">Target:</span> ≥70%</span>
+      <span class="stage-metric"><span class="met-label">Guardrail:</span> Email unsub &lt;0.3%, Champion demotion rate &lt;10%/month</span>
+    </div>
+  </div>
+
+  <!-- Stages 3+4 condensed -->
+  <div class="stage-card no-break">
+    <div class="stage-card-header">
+      <span class="stage-name">Stages 3–4 · At-Risk &amp; Lapsed &nbsp;·&nbsp; 30–90d Inactive</span>
+      <span class="stage-tag">RFM: Needs Attention → Lost</span>
+    </div>
+    <div class="stage-card-body">
+      <div class="stage-col">
+        <div class="stage-col-label">At-Risk (30–60d) Treatment</div>
+        <ul>
+          <li>Day 30 · <span class="tag tag-email">Email</span> "We saved something for you" — personalized to past top category</li>
+          <li>Day 38 · <span class="tag tag-push">Push</span> High-value offer, time-limited</li>
+          <li>Day 45 · <span class="tag tag-email">Email</span> Secondary offer — second-most redeemed category</li>
+          <li><strong>High-F/High-V users:</strong> Add personal offer with above-average incentive value</li>
+          <li><strong>Suppress:</strong> If user redeems at any point — immediate demotion reversal</li>
+        </ul>
+      </div>
+      <div class="stage-col">
+        <div class="stage-col-label">Lapsed (60–90d) Treatment</div>
+        <ul>
+          <li>Day 60 · <span class="tag tag-email">Email</span> "Is this goodbye?" — clear CTA, strong offer</li>
+          <li>Day 75 · <span class="tag tag-email">Email</span> Final: "Your account is expiring" — urgency, one-click reactivation</li>
+          <li>Day 90 → Sunset: one final send, then move to suppression regardless of outcome</li>
+          <li><strong>Champion-tier lapsed:</strong> Consider direct outreach or above-standard incentive before sunset</li>
+        </ul>
+      </div>
+    </div>
+    <div class="stage-metrics">
+      <span class="stage-metric"><span class="met-label">At-Risk KPI:</span> Reactivation Rate ≥20%</span>
+      <span class="stage-metric"><span class="met-label">Lapsed KPI:</span> Win-back ≥8%</span>
+      <span class="stage-metric"><span class="met-label">Critical guardrail:</span> Spam complaint &lt;0.08%</span>
+      <span class="stage-metric"><span class="met-label">Suppress reactivated users from re-engagement immediately</span></span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ SECTION 5: INCREMENTALITY MEASUREMENT ════════════════════════════════ -->
+<div class="section page-break">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div class="section-title">Incrementality Measurement</div>
+    <div class="section-sub">Holdout groups · Lift · Revenue at Risk</div>
+  </div>
+
+  <p>Open rates and click rates tell you who engaged with your message. They don't tell you whether your message caused the conversion. Without a holdout group, you cannot distinguish between "our email worked" and "this user was going to convert anyway." This section establishes the measurement methodology for the lifecycle program.</p>
+
+  <h3>Holdout Group Design</h3>
+  <table>
+    <thead><tr><th>Parameter</th><th>Specification</th><th>Rationale</th></tr></thead>
+    <tbody>
+      <tr><td class="td-label">Holdout size</td><td>15% of eligible users per stage</td><td>Large enough for statistical significance; small enough to limit revenue exposure</td></tr>
+      <tr><td class="td-label">Assignment method</td><td>User-level random assignment (not campaign-level)</td><td>Prevents same user appearing in holdout for one campaign and treatment for another</td></tr>
+      <tr><td class="td-label">Rotation cadence</td><td>Rotate holdout membership quarterly</td><td>Prevents permanently withholding lifecycle value from a fixed user cohort</td></tr>
+      <tr><td class="td-label">Holdout receives</td><td>No lifecycle sends — transactional and P1 only</td><td>Clean control — any lifecycle contact contaminates the measurement</td></tr>
+      <tr><td class="td-label">Minimum test duration</td><td>30 days or 500 conversions per arm, whichever comes later</td><td>Ensures statistical significance before declaring a winner</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Lift Calculation</h3>
+  <div class="kpi-row">
+    <div class="kpi-box primary">
+      <div class="kpi-label">Incremental Lift %</div>
+      <div class="kpi-value">Conv(Treatment) − Conv(Holdout)</div>
+      <div class="kpi-note">Expressed as percentage point difference. Stat sig at p&lt;0.05 required before acting on result.</div>
+    </div>
+    <div class="kpi-box primary">
+      <div class="kpi-label">Revenue at Risk</div>
+      <div class="kpi-value">At-Risk Users × Avg LTV × Incremental Lift %</div>
+      <div class="kpi-note">Quantifies the dollar value the lifecycle program is defending. Report monthly.</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">Cost of Suppression</div>
+      <div class="kpi-value">Holdout Size × Avg LTV × Lift %</div>
+      <div class="kpi-note">The revenue cost of running a holdout. Should be &lt;5% of total program revenue impact.</div>
+    </div>
+  </div>
+
+  <h3>Attribution Model</h3>
+  <table>
+    <thead><tr><th>Scenario</th><th>Attribution Applied</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td class="td-label">Single-touch conversion</td><td>Last-touch to triggering campaign</td><td>Simple, fast, appropriate for single-message stages</td></tr>
+      <tr><td class="td-label">Multi-touch within stage</td><td>Time-decay across messages in the stage</td><td>Weights recent touches higher; avoids giving all credit to Day 0 message</td></tr>
+      <tr><td class="td-label">Cross-stage conversion</td><td>Holdout-based incrementality (see above)</td><td>Do not use last-touch across stage boundaries — misattributes by design</td></tr>
+      <tr><td class="td-label">Paid + lifecycle overlap</td><td>Exclude paid-touch users from lifecycle attribution window</td><td>Prevents lifecycle from claiming credit for paid-driven conversions</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Post-Campaign Review Cadence</h3>
+  <table>
+    <thead><tr><th>Cadence</th><th>Scope</th><th>Owner</th><th>Output</th></tr></thead>
+    <tbody>
+      <tr><td class="td-label">48-hour check</td><td>Delivery rate, opt-out rate, spam complaints</td><td>Campaign ops</td><td>Go/pause decision</td></tr>
+      <tr><td class="td-label">Weekly</td><td>Stage-level KPIs vs. targets; guardrail flags</td><td>Campaign ops + Marketing</td><td>Optimization actions</td></tr>
+      <tr><td class="td-label">Monthly</td><td>Incrementality lift by stage; Revenue at Risk delta; A/B test readouts</td><td>Campaign ops + Analytics</td><td>Program health report</td></tr>
+      <tr><td class="td-label">Quarterly</td><td>Full program audit: holdout rotation, segment migration, LTV impact, governance rule review</td><td>Marketing Ops lead</td><td>Program roadmap update</td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ══ SECTION 6: BRAZE ARCHITECTURE ═══════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <div class="section-title">Braze Architecture Notes</div>
+    <div class="section-sub">Canvas · Triggers · Liquid · Connected Content</div>
+  </div>
+
+  <div class="arch-row">
+    <div class="arch-card">
+      <div class="arch-card-header">Canvas — Use for Lifecycle Stages</div>
+      <div class="arch-card-body">
+        <ul>
+          <li>Multi-step journeys with branching logic</li>
+          <li>Entry/exit criteria with audience filters</li>
+          <li>Built-in A/B and multivariate testing</li>
+          <li>Exception events for real-time demotion (e.g., user converts mid-flow → exit)</li>
+          <li>Canvas-level frequency capping</li>
+        </ul>
+        <div class="arch-use">Use for: Pre-Activation, Early Engagement, At-Risk, Lapsed sequences</div>
+      </div>
+    </div>
+    <div class="arch-card">
+      <div class="arch-card-header">Campaign — Use for Recurring Sends</div>
+      <div class="arch-card-body">
+        <ul>
+          <li>Single-step, recurring sends (weekly digest)</li>
+          <li>Simpler setup; no branching needed</li>
+          <li>Action-based, scheduled, or API-triggered</li>
+          <li>Use Global Control Group at campaign level</li>
+        </ul>
+        <div class="arch-use">Use for: Weekly offer digest, monthly earnings summary, one-time promotional sends</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arch-row">
+    <div class="arch-card">
+      <div class="arch-card-header">Trigger Types</div>
+      <div class="arch-card-body">
+        <ul>
+          <li><strong>Scheduled:</strong> Day 0 welcome, weekly digest — time-based, not behavior-based</li>
+          <li><strong>Action-based:</strong> App open → in-app overlay; session start → check eligibility</li>
+          <li><strong>API-triggered:</strong> Server-side events (redemption confirmed, receipt verified) → immediate send</li>
+        </ul>
+        <div class="arch-use">Rule: Use API triggers for conversion events; action-based for in-app; scheduled for digests</div>
+      </div>
+    </div>
+    <div class="arch-card">
+      <div class="arch-card-header">Liquid Personalization Patterns</div>
+      <div class="arch-card-body">
+        <ul>
+          <li>Always set a fallback: <code>{{first_name | default: 'there'}}</code></li>
+          <li>Conditional blocks for channel opt-in state</li>
+          <li>Dynamic offer insertion via attribute or Connected Content</li>
+          <li>Test Liquid logic in Braze preview with real user attributes before launch</li>
+        </ul>
+        <div class="arch-use">Personalization tokens without fallbacks = broken messages in production</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Frequency Capping Setup (Braze)</h3>
+  <div class="callout">
+    Set <strong>Global Frequency Capping</strong> at the workspace level in Braze (Settings → Global Message Settings). Configure rules per channel matching Section 3 caps. Canvas-level caps are additive — they do not replace global caps. Verify that high-priority campaigns (P1/P2) are exempted from global caps in their individual settings.
+  </div>
+</div>
+
+
+<!-- ══ SECTION 7: QA PROTOCOL ═══════════════════════════════════════════════ -->
+<div class="section page-break">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <div class="section-title">Multi-Channel QA Protocol</div>
+    <div class="section-sub">Pre-build through post-launch</div>
+  </div>
+
+  <div class="qa-grid">
+    <div class="qa-phase">
+      <div class="qa-phase-label">Pre-Build</div>
+      <div class="qa-items">
+        <div class="qa-item"><div class="cb"></div><span>Campaign brief approved — all fields complete; no blank fields</span></div>
+        <div class="qa-item"><div class="cb"></div><span>Audience count validated — pull count independently, not from brief estimate</span></div>
+        <div class="qa-item"><div class="cb"></div><span>All suppression groups confirmed: global hard stops, stage suppression, conversion suppression, control group</span></div>
+        <div class="qa-item"><div class="cb"></div><span>Copy reviewed: grammar, brand voice, legal/compliance flags (no unsubstantiated claims)</span></div>
+        <div class="qa-item"><div class="cb"></div><span>All links validated and UTM-tagged (source, medium, campaign, content)</span></div>
+        <div class="qa-item"><div class="cb"></div><span qa-critical>RFM segment verified — correct tier, correct treatment, no overlap with other active stages</span></div>
+      </div>
+    </div>
+    <div class="qa-phase">
+      <div class="qa-phase-label">Build — Email Specific</div>
+      <div class="qa-items">
+        <div class="qa-item"><div class="cb"></div><span>Renders in Litmus: min 5 clients (Gmail desktop, Gmail mobile, Apple Mail, Outlook, dark mode)</span></div>
+        <div class="qa-item"><div class="cb"></div><span>Preheader text set (40–90 chars; not a repeat of subject line)</span></div>
+        <div class="qa-item"><div class="cb"></div><span>From name and from email address correct — not a test default</span></div>
+        <div class="qa-item"><div class="cb"></div><span>Subject line: tested for spam trigger words; character count &lt;50 chars for mobile</span></div>
+        <div class="qa-item"><div class="cb"></div><span class="qa-critical">Unsubscribe link present, functional, and CAN-SPAM compliant</span></div>
+        <div class="qa-item"><div class="cb"></div><span>Physical mailing address in footer</span></div>
+        <div class="qa-item"><div class="cb"></div><span>All images have alt text; email is readable without images</span></div>
+        <div class="qa-item"><div class="cb"></div><span>Deliverability: check domain reputation before send (Google Postmaster Tools)</span></div>
+      </div>
+    </div>
+    <div class="qa-phase">
+      <div class="qa-phase-label">Build — Push Specific</div>
+      <div class="qa-items">
+        <div class="qa-item"><div class="cb"></div><span>iOS title: ≤65 chars; body: ≤178 chars. Android: ≤50 char title recommended</span></div>
+        <div class="qa-item"><div class="cb"></div><span>Quiet hours enforced in Braze settings (10pm–8am local)</span></div>
+        <div class="qa-item"><div class="cb"></div><span>Deep link tested — resolves to correct in-app screen, not home screen default</span></div>
+        <div class="qa-item"><div class="cb"></div><span>Personalization token fallbacks tested with empty-attribute user profile</span></div>
+        <div class="qa-item"><div class="cb"></div><span>Delivery rate monitored at 1hr post-send (expected ≥95%)</span></div>
+      </div>
+    </div>
+    <div class="qa-phase">
+      <div class="qa-phase-label">Build — In-App Specific</div>
+      <div class="qa-items">
+        <div class="qa-item"><div class="cb"></div><span>Trigger event confirmed — correct custom event name, not a placeholder</span></div>
+        <div class="qa-item"><div class="cb"></div><span class="qa-critical">Impression cap set to 1 (or as specified in brief) — never left as unlimited</span></div>
+        <div class="qa-item"><div class="cb"></div><span>Re-eligibility window confirmed — prevents same user seeing same in-app twice in a session</span></div>
+        <div class="qa-item"><div class="cb"></div><span>Close button functional; tap-outside-to-dismiss behaves correctly</span></div>
+        <div class="qa-item"><div class="cb"></div><span>brazeBridge.logClick() and brazeBridge.closeMessage() wired to correct button actions</span></div>
+        <div class="qa-item"><div class="cb"></div><span>Tested on both iOS and Android device sizes in Braze preview</span></div>
+      </div>
+    </div>
+    <div class="qa-phase">
+      <div class="qa-phase-label">Pre-Launch</div>
+      <div class="qa-items">
+        <div class="qa-item"><div class="cb"></div><span>Test send reviewed by second person (not the builder)</span></div>
+        <div class="qa-item"><div class="cb"></div><span>Launch time confirmed — no conflicts with other active campaigns or major dates</span></div>
+        <div class="qa-item"><div class="cb"></div><span>A/B split confirmed; winning criteria and evaluation timeline documented</span></div>
+        <div class="qa-item"><div class="cb"></div><span>Monitoring plan: named person checks delivery at 1hr and 4hr post-launch</span></div>
+        <div class="qa-item"><div class="cb"></div><span class="qa-critical">Rollback plan documented — what to do and who to contact if delivery or conversion breaks</span></div>
+        <div class="qa-item"><div class="cb"></div><span>Conversion event tracking verified in Braze before launch (not after)</span></div>
+      </div>
+    </div>
+    <div class="qa-phase">
+      <div class="qa-phase-label">Post-Launch</div>
+      <div class="qa-items">
+        <div class="qa-item"><div class="cb"></div><span>Delivery rate normal at 1hr mark (email ≥98%, push ≥95%)</span></div>
+        <div class="qa-item"><div class="cb"></div><span>Open / click rate within expected range at 4hr mark</span></div>
+        <div class="qa-item"><div class="cb"></div><span>Spam complaint rate checked at 24hr (threshold: &lt;0.08%)</span></div>
+        <div class="qa-item"><div class="cb"></div><span>Conversion metric tracking correctly — verify against source-of-truth, not just Braze dashboard</span></div>
+        <div class="qa-item"><div class="cb"></div><span>Results logged in campaign tracker with full context for future reference</span></div>
+        <div class="qa-item"><div class="cb"></div><span>Post-campaign review date set; holdout lift calculated at review</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ SECTION 8: AI-ASSISTED BUILD WORKFLOW ════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <div class="section-title">AI-Assisted Template Build Workflow</div>
+    <div class="section-sub">Operating model for 2026</div>
+  </div>
+
+  <p>HTML email and in-app message templates in this program are built using an AI-assisted workflow — Claude generates the initial code from a structured brief; the campaign ops practitioner directs, reviews, and QA's the output before it touches production. This is the operating model.</p>
+
+  <div class="workflow-row">
+    <div class="workflow-col">
+      <div class="workflow-col-header wh-human">Human Operator Owns</div>
+      <div class="workflow-col-body">
+        <ul>
+          <li>Campaign brief — what the template needs to do, who it targets, what it says</li>
+          <li>Personalization token specification and fallback values</li>
+          <li>Braze-specific requirements (Canvas step, trigger event, impression cap)</li>
+          <li>Compliance requirements (unsubscribe link, alt text, CAN-SPAM)</li>
+          <li>QA against the protocol above — every checklist item</li>
+          <li>Litmus rendering review across client / device matrix</li>
+          <li>Final approval before any send</li>
+          <li>Post-launch monitoring and performance interpretation</li>
+        </ul>
+      </div>
+    </div>
+    <div class="workflow-col">
+      <div class="workflow-col-header wh-ai">AI Generates</div>
+      <div class="workflow-col-body">
+        <ul>
+          <li>Table-based HTML + inline CSS structure for email (client-compatible)</li>
+          <li>CSS animations, modal patterns, and event handlers for in-app overlays</li>
+          <li>brazeBridge.logClick() / brazeBridge.closeMessage() wiring</li>
+          <li>Responsive mobile breakpoints (@media queries)</li>
+          <li>Liquid personalization token syntax with fallbacks</li>
+          <li>UTM parameter structure on all links</li>
+          <li>First-draft copy that the operator edits to match brand voice</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>QA Checklist for AI-Generated Code</h3>
+  <div class="callout amber">
+    AI-generated templates require additional QA steps beyond the standard protocol. Check these before every Litmus test.
+  </div>
+  <table>
+    <thead><tr><th>Check</th><th>What to Verify</th><th>Common AI Error</th></tr></thead>
+    <tbody>
+      <tr><td class="td-label">Personalization tokens</td><td>Every token has a fallback value; syntax matches Braze Liquid format</td><td>Missing <code>| default:</code> — renders blank for users with empty attributes</td></tr>
+      <tr><td class="td-label">Link integrity</td><td>Every href is functional, UTM-tagged, and resolves to the correct destination</td><td>Placeholder URLs left in ("#" or "example.com")</td></tr>
+      <tr><td class="td-label">Unsubscribe link</td><td>Uses <code>{{unsubscribe_url}}</code> Braze tag — not a hardcoded URL</td><td>Hardcoded or missing entirely</td></tr>
+      <tr><td class="td-label">Inline styles (email)</td><td>All styles are inline — no external stylesheet references</td><td>External CSS reference that Litmus strips, breaking the layout</td></tr>
+      <tr><td class="td-label">brazeBridge calls (in-app)</td><td>logClick index matches the button's intended action (0=primary, 1=dismiss)</td><td>Swapped indices — dismiss fires as a click conversion event</td></tr>
+      <tr><td class="td-label">Character limits (push)</td><td>Body copy under 178 chars iOS / 50 char title</td><td>AI writes to full viewport — doesn't account for notification truncation</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout green">
+    <strong>The practitioner's value is not writing the code from memory.</strong> It is knowing what correct output looks like, directing the AI to produce it, and catching errors before they reach users. That judgment — what a Braze-compatible email requires, what a valid holdout group looks like, what a suppression gap costs — is the non-automatable layer.
+  </div>
+</div>
+
+
+<!-- ══ FOOTER ══════════════════════════════════════════════════════════════ -->
+<div class="footer">
+  <span><strong>Donald Moorhead</strong> · Campaign &amp; Marketing Operations · donsam22@gmail.com</span>
+  <span>D2C Lifecycle Campaign Execution Framework · v2.0</span>
+</div>
+
+</div><!-- /page -->
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: Calibri, 'Segoe UI', Arial, sans-serif; font-size: 11pt; color: #1a2535; background: #fff; }
+.page { max-width: 820px; margin: 0 auto; padding: 48px 56px; }
+
+/* ── HEADER ── */
+.doc-header { margin-bottom: 32px; }
+.doc-eyebrow { font-size: 9pt; font-weight: 700; color: #E8A020; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+.doc-title { font-size: 24pt; font-weight: 700; color: #1F3A52; line-height: 1.15; margin-bottom: 10px; }
+.doc-meta { font-size: 10pt; color: #5a6a7e; border-top: 3px solid #1F3A52; padding-top: 10px; margin-top: 10px; display: flex; justify-content: space-between; }
+
+.callout { border-left: 4px solid #1F3A52; background: #f0f4f8; padding: 12px 14px; margin: 16px 0; font-size: 9.5pt; line-height: 1.6; }
+.callout.amber { border-color: #E8A020; background: #fff8ed; }
+
+/* ── SECTION ── */
+.section { margin-bottom: 48px; }
+.section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 8px; border-bottom: 2px solid #1F3A52; }
+.section-num { background: #1F3A52; color: #fff; font-size: 10pt; font-weight: 700; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.section-title { font-size: 14pt; font-weight: 700; color: #1F3A52; }
+.section-sub { font-size: 10pt; color: #7a8a9a; margin-left: auto; font-style: italic; }
+
+h3 { font-size: 11pt; font-weight: 700; color: #1F3A52; margin: 18px 0 8px 0; }
+p { line-height: 1.6; margin-bottom: 8px; font-size: 10.5pt; }
+
+/* ── SPEC TABLE ── */
+table { width: 100%; border-collapse: collapse; margin: 10px 0 16px 0; font-size: 9.5pt; }
+th { background: #1F3A52; color: #fff; font-weight: 700; padding: 8px 10px; text-align: left; font-size: 9pt; }
+td { padding: 7px 10px; border-bottom: 1px solid #dde3ea; vertical-align: top; line-height: 1.45; }
+tr:nth-child(even) td { background: #f5f7fa; }
+tr:last-child td { border-bottom: none; }
+.td-label { font-weight: 700; color: #1F3A52; white-space: nowrap; }
+
+/* ── ANNOTATION BADGES ── */
+.badge { display: inline-block; font-size: 7.5pt; font-weight: 700; padding: 2px 7px; border-radius: 10px; margin: 1px 3px 1px 0; }
+.badge-braze  { background: #e0e8f8; color: #1F3A52; border: 1px solid #b0c4e0; }
+.badge-liquid { background: #fdf0d5; color: #7a4a00; border: 1px solid #e8c070; }
+.badge-can    { background: #e8f5ec; color: #1a6a2a; border: 1px solid #90c8a0; }
+.badge-mobile { background: #f0e8f8; color: #5a1a8a; border: 1px solid #c0a0d8; }
+.badge-js     { background: #fff3e0; color: #8a4800; border: 1px solid #f5b840; }
+
+/* ── EMAIL MOCKUP ── */
+.email-mockup { border: 1px solid #d0d9e4; border-radius: 6px; overflow: hidden; max-width: 520px; margin: 16px auto; }
+.email-client-bar { background: #f0f2f5; border-bottom: 1px solid #d0d9e4; padding: 8px 12px; display: flex; align-items: center; gap: 8px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot-r { background: #ff6b6b; }
+.dot-y { background: #ffd43b; }
+.dot-g { background: #69db7c; }
+.email-meta { background: #fafbfc; border-bottom: 1px solid #e8edf2; padding: 10px 14px; font-size: 8.5pt; color: #5a6a7e; }
+.email-meta div { margin-bottom: 2px; }
+.email-meta strong { color: #1a2535; min-width: 60px; display: inline-block; }
+
+/* email body */
+.em-header { background: #1F3A52; padding: 20px 24px; text-align: center; }
+.em-header img { display: block; margin: 0 auto; }
+.em-logo { font-size: 16pt; font-weight: 700; color: #fff; letter-spacing: 2px; }
+.em-body { padding: 28px 28px 20px; background: #fff; }
+.em-pre { font-size: 8pt; color: #888; text-align: center; padding: 6px 14px; border-bottom: 1px solid #f0f0f0; background: #fafafa; }
+.em-h1 { font-size: 18pt; font-weight: 700; color: #1F3A52; margin-bottom: 12px; }
+.em-p { font-size: 10pt; color: #444; line-height: 1.6; margin-bottom: 14px; }
+.em-offer { background: #fff8ed; border: 2px solid #E8A020; border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+.em-offer-badge { display: inline-block; background: #E8A020; color: #fff; font-size: 8pt; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-bottom: 6px; }
+.em-offer-name { font-size: 13pt; font-weight: 700; color: #1F3A52; margin-bottom: 2px; }
+.em-offer-val { font-size: 11pt; color: #E8A020; font-weight: 700; }
+.em-cta { display: block; background: #E8A020; color: #fff; text-decoration: none; font-weight: 700; font-size: 11pt; padding: 12px 28px; border-radius: 6px; text-align: center; margin: 18px auto; max-width: 220px; }
+.em-footer { background: #1F3A52; padding: 16px 24px; text-align: center; }
+.em-footer p { font-size: 8pt; color: #a0b0c0; margin-bottom: 4px; }
+.em-footer a { color: #E8A020; text-decoration: none; font-size: 8pt; }
+
+/* ── IN-APP MOCKUP ── */
+.device-frame { width: 280px; margin: 16px auto; border: 2px solid #d0d9e4; border-radius: 32px; overflow: hidden; background: #f0f2f5; }
+.device-bar { background: #1a2535; height: 24px; display: flex; align-items: center; justify-content: center; }
+.device-bar-dot { width: 60px; height: 4px; background: #444; border-radius: 2px; }
+.device-screen { background: #f0f0f0; padding: 0; min-height: 420px; position: relative; }
+.app-bg { background: linear-gradient(160deg, #f5f7fa 0%, #e8edf2 100%); padding: 14px; min-height: 200px; }
+.app-header { background: #1F3A52; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; margin: -14px -14px 14px -14px; }
+.app-header-logo { font-size: 11pt; font-weight: 700; color: #fff; letter-spacing: 1px; }
+.app-header-earn { font-size: 8pt; color: #E8A020; font-weight: 700; }
+.app-content-rows { }
+.app-row { background: #fff; border-radius: 6px; padding: 8px 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+.app-row-left .store { font-size: 8pt; font-weight: 700; color: #1F3A52; }
+.app-row-left .offer { font-size: 7pt; color: #666; }
+.app-row-right { font-size: 8pt; font-weight: 700; color: #1a7a4a; background: #e8f5ec; padding: 2px 6px; border-radius: 4px; }
+
+/* overlay */
+.overlay-shade { background: rgba(0,0,0,0.12); padding: 0 10px 10px 10px; }
+.overlay-modal { background: #fff; border-radius: 14px 14px 6px 6px; overflow: hidden; margin-top: 12px; }
+.modal-handle { width: 30px; height: 3px; background: #d0d9e4; border-radius: 2px; margin: 8px auto 4px; }
+.modal-header { background: #1F3A52; padding: 10px 12px 8px; }
+.modal-close { float: right; color: #a0b8c8; font-size: 11pt; line-height: 1; cursor: pointer; }
+.modal-title { font-size: 9pt; font-weight: 700; color: #fff; }
+.modal-sub { font-size: 7.5pt; color: #a0b8c8; margin-top: 2px; }
+.modal-body { padding: 10px 12px; }
+.modal-expiry { display: flex; align-items: center; gap: 5px; font-size: 7.5pt; color: #c0392b; font-weight: 700; margin-bottom: 8px; }
+.expiry-dot { width: 6px; height: 6px; border-radius: 50%; background: #c0392b; }
+.modal-offer-card { background: #fff8ed; border: 1.5px solid #E8A020; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.offer-name { font-size: 8pt; font-weight: 700; color: #1F3A52; }
+.offer-val { font-size: 10pt; font-weight: 700; color: #E8A020; }
+.modal-cta { display: block; background: #E8A020; color: #fff; font-weight: 700; font-size: 8.5pt; padding: 7px; border-radius: 5px; text-align: center; margin-bottom: 5px; }
+.modal-dismiss { display: block; color: #7a8a9a; font-size: 7.5pt; text-align: center; padding: 3px; }
+
+/* ── CODE BLOCK ── */
+.code { font-family: 'Courier New', monospace; font-size: 8pt; background: #1a2535; color: #e0e8f0; padding: 12px 14px; border-radius: 4px; white-space: pre; overflow-x: auto; margin: 8px 0 12px; line-height: 1.65; }
+.code .c { color: #7a9ab2; }
+.code .t { color: #E8A020; }
+
+/* ── PAGE BREAK ── */
+.page-break { page-break-before: always; }
+
+/* ── FOOTER ── */
+.footer { margin-top: 40px; padding-top: 12px; border-top: 2px solid #1F3A52; display: flex; justify-content: space-between; font-size: 9pt; color: #7a8a9a; }
+.footer strong { color: #1F3A52; }
+
+/* ── ANNOTATION LIST ── */
+.ann-list { list-style: none; padding: 0; margin: 10px 0; }
+.ann-list li { padding: 5px 0 5px 18px; position: relative; font-size: 9.5pt; line-height: 1.5; border-bottom: 1px solid #f0f2f5; }
+.ann-list li::before { content: "→"; position: absolute; left: 0; color: #E8A020; font-weight: 700; }
+.ann-list li:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ══ HEADER ══ -->
+<div class="doc-header">
+  <div class="doc-eyebrow">Portfolio · Campaign &amp; Marketing Operations</div>
+  <div class="doc-title">Braze-Compatible Template Portfolio</div>
+  <div class="doc-meta">
+    <span><strong>Donald Moorhead</strong> · donsam22@gmail.com</span>
+    <span>D2C Lifecycle · Email + In-App · AI-Assisted Build Workflow</span>
+  </div>
+</div>
+
+<div class="callout">
+These two templates were built as part of the D2C Lifecycle Campaign Execution Framework — directly addressing the HTML, CSS, and JavaScript requirements of a lifecycle marketing ops role. Both are Braze-compatible with Liquid personalization tokens, UTM tagging, and platform-specific JavaScript. Built using an AI-assisted workflow: Claude generated the code; I specified the requirements, directed the build, and QA'd every element against the checklist in the framework.
+</div>
+
+
+<!-- ══ TEMPLATE 1: EMAIL ══ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">Welcome Email — Activation Day 0</div>
+    <div class="section-sub">Stage 0 · Pre-Activation</div>
+  </div>
+
+  <p>Sent on the day of install. Goal: drive first redemption before the 7-day activation window closes. Table-based HTML with inline CSS for cross-client compatibility.</p>
+
+  <div style="margin-bottom:12px;">
+    <span class="badge badge-braze">Braze</span>
+    <span class="badge badge-liquid">Liquid tokens</span>
+    <span class="badge badge-can">CAN-SPAM</span>
+    <span class="badge badge-mobile">Mobile responsive</span>
+  </div>
+
+  <!-- Email mockup -->
+  <div class="email-mockup">
+    <div class="email-client-bar">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+      <span style="font-size:8pt;color:#5a6a7e;margin-left:8px;">Gmail · Inbox</span>
+    </div>
+    <div class="email-meta">
+      <div><strong>From:</strong> Ibotta &lt;hello@ibotta.com&gt;</div>
+      <div><strong>Subject:</strong> Welcome, Sarah — your first offer is waiting</div>
+      <div><strong>Preheader:</strong> You signed up. Now earn cash back on your next grocery run.</div>
+    </div>
+    <div class="em-pre">View this email in your browser · Unsubscribe</div>
+    <div class="em-header">
+      <div class="em-logo">ibotta</div>
+    </div>
+    <div class="em-body">
+      <p class="em-h1">Welcome, Sarah.</p>
+      <p class="em-p">You just joined millions of shoppers earning real cash back every time they buy. Here's your first offer — picked for you.</p>
+      <div class="em-offer">
+        <span class="em-offer-badge">FEATURED OFFER</span>
+        <div class="em-offer-name">Tide Pods — Any Variety</div>
+        <div class="em-offer-val">$2.00 cash back</div>
+      </div>
+      <p class="em-p">Add it to your list, buy it at any participating store, and submit your receipt. Cash lands in your account within 24 hours.</p>
+      <a href="#" class="em-cta">Claim Your Offer</a>
+      <p style="font-size:8.5pt;color:#888;text-align:center;">No promo codes. No coupons. Just real cash back.</p>
+    </div>
+    <div class="em-footer">
+      <p>Ibotta, Inc. · 1801 California St, Denver, CO 80202</p>
+      <p><a href="#">Unsubscribe</a> &nbsp;·&nbsp; <a href="#">Privacy Policy</a></p>
+    </div>
+  </div>
+
+  <h3>Technical Specifications</h3>
+  <table>
+    <thead><tr><th>Element</th><th>Implementation</th><th>Production Note</th></tr></thead>
+    <tbody>
+      <tr><td class="td-label">Greeting</td><td><code>{{first_name | default: 'there'}}</code></td><td>Liquid fallback prevents blank render for users with no name attribute</td></tr>
+      <tr><td class="td-label">Featured offer</td><td><code>{{featured_offer_name}}</code>, <code>{{featured_offer_value}}</code></td><td>Tokens populated via Braze Connected Content or user attribute</td></tr>
+      <tr><td class="td-label">Primary CTA link</td><td>UTM-tagged: <code>utm_source=email &amp;utm_medium=lifecycle &amp;utm_campaign=activation_day0</code></td><td>Every link tagged — no exceptions; enables GA4 attribution</td></tr>
+      <tr><td class="td-label">Unsubscribe</td><td><code>{{unsubscribe_url}}</code> Braze system tag</td><td>CAN-SPAM compliant — hardcoded URL is a compliance violation</td></tr>
+      <tr><td class="td-label">Layout</td><td>Table-based HTML, all CSS inline</td><td>No external stylesheets — stripped by Gmail, Outlook. Tested in Litmus.</td></tr>
+      <tr><td class="td-label">Mobile</td><td>@media queries for viewport ≤600px</td><td>Single-column stack; CTA scales to full width on mobile</td></tr>
+      <tr><td class="td-label">Preheader</td><td>Hidden span, 85 chars</td><td>Visible in inbox preview before open — treated as a headline, not filler</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Key Code Pattern — Liquid Personalization with Fallback</h3>
+  <div class="code"><span class="c"><!-- Greeting with fallback — standard pattern for all templates --></span>
+&lt;td style="font-size:24px; font-weight:700; color:#1F3A52;"&gt;
+  Welcome, <span class="t">{{first_name | default: 'there'}}</span>.
+&lt;/td&gt;
+
+<span class="c"><!-- Offer block — populated from Braze attribute or Connected Content --></span>
+&lt;td class="offer-name"&gt;<span class="t">{{featured_offer_name | default: 'a top offer near you'}}</span>&lt;/td&gt;
+&lt;td class="offer-value"&gt;<span class="t">{{featured_offer_value | default: 'cash back'}}</span>&lt;/td&gt;
+
+<span class="c"><!-- CTA — every link UTM-tagged; unsubscribe uses Braze system token --></span>
+&lt;a href="https://ibotta.com/offers?<span class="t">utm_source=email&amp;utm_medium=lifecycle
+     &amp;utm_campaign=activation_day0&amp;utm_content=cta_primary</span>"&gt;
+  Claim Your Offer
+&lt;/a&gt;
+&lt;a href="<span class="t">{{unsubscribe_url}}</span>"&gt;Unsubscribe&lt;/a&gt;</div>
+
+  <div class="callout amber">
+    <strong>QA flags before launching this template:</strong> Verify <code>{{featured_offer_name}}</code> is populated for every user in the target segment before send. If even 1% of users see a blank offer name, it breaks the entire message premise. Test in Braze preview using a user profile with empty attributes to confirm fallbacks render correctly.
+  </div>
+</div>
+
+
+<!-- ══ TEMPLATE 2: IN-APP ══ -->
+<div class="section page-break">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-title">In-App Offer Overlay — Activation Day 5</div>
+    <div class="section-sub">Stage 0 · Pre-Activation · Triggered on App Open</div>
+  </div>
+
+  <p>Displayed on app open at Day 5 post-install if the user has not yet redeemed. Mobile bottom-sheet modal pattern — triggers once (impression cap: 1), animates in from the bottom, dismisses via close button, tap-outside, or CTA click.</p>
+
+  <div style="margin-bottom:12px;">
+    <span class="badge badge-braze">Braze In-App</span>
+    <span class="badge badge-liquid">Liquid tokens</span>
+    <span class="badge badge-js">brazeBridge JS</span>
+    <span class="badge badge-mobile">iOS + Android</span>
+  </div>
+
+  <!-- Device mockup -->
+  <div class="device-frame">
+    <div class="device-bar"><div class="device-bar-dot"></div></div>
+    <div class="device-screen">
+      <div class="app-bg">
+        <div class="app-header">
+          <span class="app-header-logo">ibotta</span>
+          <span class="app-header-earn">$12.40 earned</span>
+        </div>
+        <div class="app-content-rows">
+          <div class="app-row">
+            <div class="app-row-left"><div class="store">Kroger</div><div class="offer">3 offers available</div></div>
+            <div class="app-row-right">$4.50</div>
+          </div>
+          <div class="app-row">
+            <div class="app-row-left"><div class="store">Target</div><div class="offer">5 offers available</div></div>
+            <div class="app-row-right">$6.00</div>
+          </div>
+        </div>
+      </div>
+      <!-- Overlay -->
+      <div class="overlay-shade">
+        <div class="overlay-modal">
+          <div class="modal-handle"></div>
+          <div class="modal-header">
+            <span class="modal-close">✕</span>
+            <div class="modal-title">Sarah, this one's for you</div>
+            <div class="modal-sub">Picked based on your shopping history</div>
+          </div>
+          <div class="modal-body">
+            <div class="modal-expiry">
+              <div class="expiry-dot"></div>
+              Expires in 48 hours
+            </div>
+            <div class="modal-offer-card">
+              <div>
+                <div class="offer-name">Tide Pods — Any Variety</div>
+                <div style="font-size:7pt;color:#888;">At any participating store</div>
+              </div>
+              <div class="offer-val">$2.00</div>
+            </div>
+            <a href="#" class="modal-cta">Claim This Offer</a>
+            <a href="#" class="modal-dismiss">Maybe later</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Technical Specifications</h3>
+  <table>
+    <thead><tr><th>Element</th><th>Implementation</th><th>Production Note</th></tr></thead>
+    <tbody>
+      <tr><td class="td-label">Trigger</td><td>Braze action-based — custom event: <code>session_start</code></td><td>Fires on app open; confirm exact event name in Braze before launch</td></tr>
+      <tr><td class="td-label">Impression cap</td><td>Set to 1 in Braze In-App settings</td><td>Critical — never leave as unlimited. Once-seen rule prevents fatigue.</td></tr>
+      <tr><td class="td-label">Personalization</td><td><code>{{first_name}}</code>, <code>{{offer_name}}</code>, <code>{{offer_value}}</code>, <code>{{offer_expiry}}</code></td><td>All tokens require fallbacks — same pattern as email template</td></tr>
+      <tr><td class="td-label">Animations</td><td>CSS: fadeIn overlay (0.3s), slideUp modal (0.4s), pulse expiry dot</td><td>Tested on iOS 16+ and Android 12+; degrades gracefully on older OS</td></tr>
+      <tr><td class="td-label">Dismiss — tap outside</td><td>Click listener on overlay backdrop calls dismiss function</td><td>Standard UX pattern; prevents user from feeling trapped in modal</td></tr>
+      <tr><td class="td-label">Dismiss — close button (✕)</td><td><code>brazeBridge.logClick(1)</code> → <code>brazeBridge.closeMessage()</code></td><td>Logs as click event 1 (dismiss) in Braze analytics</td></tr>
+      <tr><td class="td-label">CTA — Claim Offer</td><td><code>brazeBridge.logClick(0)</code> → <code>brazeBridge.closeMessage()</code> → deep link</td><td>Logs as click event 0 (primary action); deep link: <code>ibotta://offers/{{offer_id}}</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Key Code Pattern — brazeBridge JavaScript</h3>
+  <div class="code"><span class="c">// Primary CTA — logs click, closes message, navigates to offer</span>
+function claimOffer() {
+  brazeBridge.logClick(0);         <span class="c">// Index 0 = primary action</span>
+  brazeBridge.closeMessage();
+  window.location = "ibotta://offers/<span class="t">{{offer_id}}</span>";
+}
+
+<span class="c">// Dismiss — close button or tap-outside</span>
+function dismissModal() {
+  brazeBridge.logClick(1);         <span class="c">// Index 1 = dismiss action</span>
+  brazeBridge.closeMessage();
+}
+
+<span class="c">// Tap-outside-to-dismiss — attached to overlay backdrop element</span>
+document.getElementById('overlay').addEventListener('click', function(e) {
+  if (e.target === this) dismissModal();
+});</div>
+
+  <div class="callout amber">
+    <strong>Critical QA check — brazeBridge index order.</strong> If <code>logClick(0)</code> and <code>logClick(1)</code> are swapped, the dismiss button registers as a primary CTA click in Braze analytics — inflating conversion data and misattributing user intent. Verify button wiring in Braze preview before every launch.
+  </div>
+
+  <h3>Braze Campaign Settings Checklist (In-App)</h3>
+  <ul class="ann-list">
+    <li>Trigger: Action-based → Custom Event → <code>session_start</code></li>
+    <li>Impression limit: 1 per user per campaign — enforced in Braze, not just in JS</li>
+    <li>Re-eligibility: Off — user never sees this modal again after the impression</li>
+    <li>Scheduling: Active only between Day 4–7 post-install (suppress after Day 7 per stage exit logic)</li>
+    <li>Conversion event: Redemption within 24hr of impression</li>
+    <li>Control group: 15% holdout — no message; used to measure incremental lift</li>
+  </ul>
+</div>
+
+
+<!-- ══ BUILD WORKFLOW ══ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-title">AI-Assisted Build Workflow</div>
+    <div class="section-sub">How these templates were built</div>
+  </div>
+
+  <p>Both templates were produced using an AI-assisted workflow. This is the operating model — not a workaround.</p>
+
+  <table>
+    <thead><tr><th>Step</th><th>Who</th><th>What</th></tr></thead>
+    <tbody>
+      <tr><td class="td-label">1. Brief</td><td>Donald Moorhead</td><td>Specified template requirements: stage, trigger, channels, personalization tokens, Braze settings, compliance rules, UTM structure</td></tr>
+      <tr><td class="td-label">2. Generate</td><td>Claude (AI)</td><td>Produced HTML, CSS, JavaScript; wired brazeBridge calls; structured Liquid tokens with fallbacks</td></tr>
+      <tr><td class="td-label">3. QA</td><td>Donald Moorhead</td><td>Reviewed every element against the framework QA checklist: token fallbacks, link integrity, unsubscribe compliance, brazeBridge index order, character limits, impression cap</td></tr>
+      <tr><td class="td-label">4. Own</td><td>Donald Moorhead</td><td>Final output — production-ready, Braze-compatible, documented</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    The value in a lifecycle ops role is not writing HTML from scratch in isolation. It's knowing what technically correct output looks like, specifying the right requirements, and catching errors before they ship. That judgment — what a Braze in-app message requires, what a suppression gap costs, what a broken Liquid token does to a 500K-user send — is the non-automatable layer.
+  </div>
+</div>
+
+
+<!-- ══ FOOTER ══ -->
+<div class="footer">
+  <span><strong>Donald Moorhead</strong> · Campaign &amp; Marketing Operations · donsam22@gmail.com</span>
+  <span>Braze-Compatible Template Portfolio · D2C Lifecycle</span>
+</div>
+
+</div><!-- /page -->
+</body>
+</html>

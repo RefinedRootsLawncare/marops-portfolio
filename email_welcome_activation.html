@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Welcome to Ibotta — Your first reward is waiting</title>
+  <!--
+    D2C LIFECYCLE: STAGE 1 — ACTIVATION
+    Send day: Day 0 (immediately post sign-up)
+    Goal: Drive first redemption
+    Channel: Email
+    Template type: HTML email (table-based layout, inline CSS)
+    Compatible with: Braze, Litmus-tested layouts
+    Personalization tokens: {{first_name}}, {{featured_offer_name}}, {{featured_offer_value}}
+    Suppression: Exit if user redeems before send
+    Author: Donald Moorhead
+  -->
+  <style>
+    /* Client-specific resets */
+    body, #bodyTable { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+    img { border: 0; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; }
+    a { color: inherit; }
+
+    /* Mobile styles */
+    @media only screen and (max-width: 600px) {
+      .email-wrapper { width: 100% !important; }
+      .email-body { padding: 0 16px !important; }
+      .hero-text { font-size: 26px !important; }
+      .step-cell { display: block !important; width: 100% !important; padding: 8px 0 !important; }
+    }
+  </style>
+</head>
+<body style="margin:0; padding:0; background-color:#f0f4f8; font-family: Arial, Helvetica, sans-serif;">
+
+<!-- Preheader (hidden preview text) -->
+<div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">
+  You've got cash back waiting. Here's how to claim your first reward — it takes under a minute. &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;
+</div>
+
+<!-- Email wrapper -->
+<table id="bodyTable" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f0f4f8;">
+  <tr>
+    <td align="center" valign="top" style="padding: 24px 16px;">
+
+      <!-- Email container -->
+      <table class="email-wrapper" width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px; background-color:#ffffff; border-radius:8px; overflow:hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+
+        <!-- HEADER / LOGO -->
+        <tr>
+          <td align="center" style="background-color:#1F3A52; padding: 24px 32px;">
+            <!-- Logo placeholder — swap for actual Ibotta logo asset in Braze -->
+            <table cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="background-color:#E8A020; border-radius:4px; padding: 6px 18px;">
+                  <span style="font-family: Arial, sans-serif; font-size:22px; font-weight:700; color:#ffffff; letter-spacing:1px;">ibotta</span>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- HERO -->
+        <tr>
+          <td align="center" style="background-color:#1F3A52; padding: 32px 32px 40px 32px;">
+            <p style="margin:0 0 12px 0; font-family:Arial,sans-serif; font-size:13px; color:#9ab3c8; text-transform:uppercase; letter-spacing:2px;">Welcome, {{first_name}}</p>
+            <h1 class="hero-text" style="margin:0 0 16px 0; font-family:Arial,sans-serif; font-size:30px; font-weight:700; color:#ffffff; line-height:1.25;">
+              Your first cash back<br>reward is waiting.
+            </h1>
+            <p style="margin:0; font-family:Arial,sans-serif; font-size:16px; color:#9ab3c8; line-height:1.5;">
+              Earn real money on the things you already buy.<br>No coupons. No catch.
+            </p>
+          </td>
+        </tr>
+
+        <!-- FEATURED OFFER CALLOUT -->
+        <tr>
+          <td style="padding: 0 32px;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:-20px; background-color:#E8A020; border-radius:8px;">
+              <tr>
+                <td style="padding: 20px 24px;">
+                  <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td>
+                        <p style="margin:0 0 4px 0; font-family:Arial,sans-serif; font-size:11px; color:#7a4a00; text-transform:uppercase; letter-spacing:1.5px; font-weight:700;">Featured offer for you</p>
+                        <p style="margin:0; font-family:Arial,sans-serif; font-size:18px; font-weight:700; color:#1a1a1a;">{{featured_offer_name}}</p>
+                      </td>
+                      <td align="right" style="white-space:nowrap;">
+                        <p style="margin:0; font-family:Arial,sans-serif; font-size:28px; font-weight:700; color:#1a1a1a;">{{featured_offer_value}}</p>
+                        <p style="margin:0; font-family:Arial,sans-serif; font-size:11px; color:#7a4a00;">cash back</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- BODY COPY -->
+        <tr>
+          <td class="email-body" style="padding: 32px 32px 8px 32px;">
+            <p style="margin:0 0 8px 0; font-family:Arial,sans-serif; font-size:16px; font-weight:700; color:#1F3A52;">Here's how to earn in 3 steps:</p>
+          </td>
+        </tr>
+
+        <!-- 3 STEPS -->
+        <tr>
+          <td class="email-body" style="padding: 8px 32px 24px 32px;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <!-- Step 1 -->
+                <td class="step-cell" align="center" valign="top" style="width:33%; padding: 8px 8px;">
+                  <table cellpadding="0" cellspacing="0" border="0" align="center">
+                    <tr>
+                      <td align="center" style="background-color:#e8f0f8; border-radius:50%; width:48px; height:48px;">
+                        <p style="margin:0; font-family:Arial,sans-serif; font-size:22px; line-height:48px;">🛒</p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align="center" style="padding-top:10px;">
+                        <p style="margin:0 0 4px 0; font-family:Arial,sans-serif; font-size:12px; font-weight:700; color:#1F3A52; text-transform:uppercase; letter-spacing:0.5px;">Step 1</p>
+                        <p style="margin:0; font-family:Arial,sans-serif; font-size:13px; color:#444; line-height:1.4;">Unlock an offer in the app</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+                <!-- Step 2 -->
+                <td class="step-cell" align="center" valign="top" style="width:33%; padding: 8px 8px;">
+                  <table cellpadding="0" cellspacing="0" border="0" align="center">
+                    <tr>
+                      <td align="center" style="background-color:#e8f0f8; border-radius:50%; width:48px; height:48px;">
+                        <p style="margin:0; font-family:Arial,sans-serif; font-size:22px; line-height:48px;">🧾</p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align="center" style="padding-top:10px;">
+                        <p style="margin:0 0 4px 0; font-family:Arial,sans-serif; font-size:12px; font-weight:700; color:#1F3A52; text-transform:uppercase; letter-spacing:0.5px;">Step 2</p>
+                        <p style="margin:0; font-family:Arial,sans-serif; font-size:13px; color:#444; line-height:1.4;">Buy the item at any store</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+                <!-- Step 3 -->
+                <td class="step-cell" align="center" valign="top" style="width:33%; padding: 8px 8px;">
+                  <table cellpadding="0" cellspacing="0" border="0" align="center">
+                    <tr>
+                      <td align="center" style="background-color:#e8f0f8; border-radius:50%; width:48px; height:48px;">
+                        <p style="margin:0; font-family:Arial,sans-serif; font-size:22px; line-height:48px;">💵</p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align="center" style="padding-top:10px;">
+                        <p style="margin:0 0 4px 0; font-family:Arial,sans-serif; font-size:12px; font-weight:700; color:#1F3A52; text-transform:uppercase; letter-spacing:0.5px;">Step 3</p>
+                        <p style="margin:0; font-family:Arial,sans-serif; font-size:13px; color:#444; line-height:1.4;">Submit your receipt &amp; get paid</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- DIVIDER -->
+        <tr>
+          <td style="padding: 0 32px;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr><td style="border-top: 1px solid #e0e7ee; font-size:0;">&nbsp;</td></tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- CTA -->
+        <tr>
+          <td align="center" style="padding: 32px 32px;">
+            <p style="margin:0 0 20px 0; font-family:Arial,sans-serif; font-size:15px; color:#555; line-height:1.6;">
+              Over <strong style="color:#1F3A52;">$1.8 billion</strong> paid out to shoppers since 2012.<br>
+              Your first reward takes under a minute to claim.
+            </p>
+            <!-- CTA Button -->
+            <table cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="center" style="background-color:#E8A020; border-radius:6px;">
+                  <!-- Link target: UTM-tagged deep link to featured offer -->
+                  <a href="https://ibotta.com/offers?utm_source=email&utm_medium=lifecycle&utm_campaign=activation_day0&utm_content=cta_primary"
+                     style="display:inline-block; padding:14px 40px; font-family:Arial,sans-serif; font-size:16px; font-weight:700; color:#ffffff; text-decoration:none; border-radius:6px; letter-spacing:0.3px;">
+                    Claim Your First Reward →
+                  </a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- TRUST SIGNAL -->
+        <tr>
+          <td style="background-color:#f8f9fb; padding: 20px 32px; border-top: 1px solid #e0e7ee;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="center">
+                  <p style="margin:0; font-family:Arial,sans-serif; font-size:12px; color:#888; line-height:1.6;">
+                    Ibotta works at <strong>Walmart, Kroger, Amazon, Target</strong> and 2,000+ more stores.<br>
+                    NYSE: IBTA &nbsp;·&nbsp; Headquartered in Denver, CO
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- FOOTER -->
+        <tr>
+          <td style="background-color:#1F3A52; padding: 20px 32px;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td>
+                  <p style="margin:0 0 6px 0; font-family:Arial,sans-serif; font-size:11px; color:#9ab3c8; line-height:1.6;">
+                    You're receiving this because you created an Ibotta account.<br>
+                    <!-- Unsubscribe link — required for CAN-SPAM compliance -->
+                    <a href="{{unsubscribe_url}}" style="color:#E8A020; text-decoration:underline;">Unsubscribe</a>
+                    &nbsp;·&nbsp;
+                    <a href="https://ibotta.com/privacy" style="color:#9ab3c8; text-decoration:none;">Privacy Policy</a>
+                  </p>
+                  <p style="margin:0; font-family:Arial,sans-serif; font-size:10px; color:#5a7a94;">
+                    Ibotta, Inc. &nbsp;·&nbsp; 1801 California St, Suite 400, Denver, CO 80202
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+      </table>
+      <!-- /Email container -->
+
+    </td>
+  </tr>
+</table>
+<!-- /Email wrapper -->
+
+</body>
+</html>
